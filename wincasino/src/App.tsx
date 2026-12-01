@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Brand, Icon } from './Icons'
+import { useDemoCredits } from './credits'
 import { GameRoom } from './GameRoom'
 import { games, artwork } from './games'
 import type { Game } from './games'
@@ -13,6 +14,7 @@ function loadFavorites():string[] {
 }
 
 function App() {
+  const wallet = useDemoCredits()
   const [favorites,setFavorites] = useState(loadFavorites)
   const [active,setActive] = useState('Casino lobby')
   const [filter,setFilter] = useState('All games')
@@ -57,7 +59,7 @@ function App() {
       <section className="jackpot frame" id="jackpot" aria-labelledby="jackpot-title"><span className="eyebrow"><i/>FEATURED JACKPOT<i/></span><h2 id="jackpot-title">Grand Jackpot</h2><strong className="jackpot-amount">$1,284,750<span>.00</span></strong><button className="ruby jackpot-play" onClick={()=>setGame(games[5])}><Icon name="play" size={14}/>Play Jackpot Treasure</button><span className="corner tl"/><span className="corner tr"/><span className="corner bl"/><span className="corner br"/></section>
     </main>
     <footer><span>Win Casino <b>♦</b> Las Vegas</span><small>Free-play casino experience</small><span className="suits" aria-hidden="true">♠　♥　♦　♣</span></footer>
-    {game && <GameRoom game={game} onClose={()=>setGame(null)}/>}
+    {game && <GameRoom wallet={wallet} game={game} onClose={()=>setGame(null)}/>}
   </>
 }
 export default App
